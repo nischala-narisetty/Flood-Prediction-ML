@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Flood Prediction</title>
+
+<style>
+
+body{
+font-family: Arial;
+background: linear-gradient(135deg,#2193b0,#6dd5ed);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:12px;
+width:400px;
+box-shadow:0px 10px 20px rgba(0,0,0,0.2);
+}
+
+h1{
+text-align:center;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:6px 0;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+width:100%;
+padding:10px;
+background:#007BFF;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🌊 Flood Prediction</h1>
+
+<form action="/predict" method="post">
+
+{% for feature in features %}
+
+<input type="text" name="{{feature}}" placeholder="{{feature}}" required>
+
+{% endfor %}
+
+<button type="submit">Predict</button>
+
+</form>
+
+</div>
+
+</body>
+
+</html>
